@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Arauto das Alturas — Edição Nº 847</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700&family=Playfair+Display+SC:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TOKENS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+:root {
+  --paper: #f2e8d0;
+  --paper-dark: #e0d0aa;
+  --paper-shadow: #c8b888;
+  --ink: #1a1408;
+  --ink-light: #2e2410;
+  --ink-mid: #4a3a1a;
+  --ink-faint: #8a7050;
+  --red: #8b1a1a;
+  --red-light: #b02020;
+  --gold: #8a6010;
+  --rule: #2e2410;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #2a2010;
+  font-family: 'EB Garamond', serif;
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 32px 16px 60px;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(80,60,20,.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(40,30,10,.4) 0%, transparent 50%);
+}
+
+/* Paper texture overlay */
+.paper {
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--paper-shadow),
+    0 4px 8px rgba(0,0,0,.4),
+    0 12px 40px rgba(0,0,0,.5),
+    0 40px 80px rgba(0,0,0,.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Aged paper texture */
+.paper::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 100;
+  opacity: .7;
+}
+
+/* Age stains */
+.paper::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 30% 20% at 8% 12%, rgba(160,120,60,.12) 0%, transparent 100%),
+    radial-gradient(ellipse 20% 30% at 92% 85%, rgba(120,90,40,.1) 0%, transparent 100%),
+    radial-gradient(ellipse 15% 15% at 75% 15%, rgba(140,100,50,.08) 0%, transparent 100%),
+    radial-gradient(ellipse 25% 20% at 15% 88%, rgba(100,80,40,.09) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 99;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HEADER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.masthead {
+  padding: 28px 32px 0;
+  border-bottom: 3px double var(--rule);
+  position: relative;
+}
+
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+  font-family: 'EB Garamond', serif;
+  font-size: 11px;
+  color: var(--ink-mid);
+  letter-spacing: .06em;
+}
+
+.masthead-top .left, .masthead-top .right {
+  display: flex; flex-direction: column; gap: 2px;
+}
+.masthead-top .right { text-align: right; }
+
+.paper-name {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: clamp(38px, 7vw, 72px);
+  color: var(--ink);
+  text-align: center;
+  line-height: 1;
+  letter-spacing: .02em;
+  text-shadow: 2px 2px 0 rgba(0,0,0,.12);
+  margin: 8px 0 4px;
+}
+
+.paper-sub {
+  text-align: center;
+  font-family: 'Playfair Display SC', serif;
+  font-size: clamp(9px, 1.2vw, 12px);
+  letter-spacing: .3em;
+  color: var(--ink-mid);
+  margin-bottom: 10px;
+}
+
+.masthead-rule {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 6px 0;
+}
+
+.masthead-tagline {
+  text-align: center;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-faint);
+  padding-bottom: 12px;
+  letter-spacing: .04em;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   EDITION BAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.edition-bar {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 5px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Playfair Display SC', serif;
+  font-size: 10px;
+  letter-spacing: .15em;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   BREAKING BANNER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.breaking {
+  background: var(--red);
+  color: var(--paper);
+  padding: 7px 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.breaking-label {
+  font-family: 'Playfair Display SC', serif;
+  font-size: 10px;
+  letter-spacing: .2em;
+  white-space: nowrap;
+  border: 1px solid rgba(242,232,208,.4);
+  padding: 2px 8px;
+}
+.breaking-text {
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   LAYOUT COLUMNS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.content { padding: 0 32px 40px; }
+
+/* Column rules between articles */
+.col-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  gap: 0 20px;
+  padding: 20px 0;
+  border-bottom: 2px solid var(--rule);
+}
+.col-grid-2 {
+  display: grid;
+  grid-template-columns: 3fr 1px 2fr;
+  gap: 0 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--paper-shadow);
+}
+.col-grid-2-eq {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--paper-shadow);
+}
+.col-full {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--paper-shadow);
+}
+.col-rule {
+  background: var(--paper-shadow);
+  width: 1px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ARTICLE COMPONENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.section-label {
+  font-family: 'Playfair Display SC', serif;
+  font-size: 9px;
+  letter-spacing: .25em;
+  color: var(--red);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.art-kicker {
+  font-family: 'Playfair Display SC', serif;
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: var(--ink-faint);
+  margin-bottom: 4px;
+}
+
+h1.headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 3.5vw, 34px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 6px;
+  letter-spacing: -.01em;
+}
+
+h2.headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+h3.headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(14px, 2vw, 17px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.deck {
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-mid);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.byline {
+  font-family: 'Playfair Display SC', serif;
+  font-size: 9px;
+  letter-spacing: .15em;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--paper-shadow);
+}
+
+.art-body {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink-light);
+  text-align: justify;
+  hyphens: auto;
+}
+
+.art-body p { margin-bottom: 8px; }
+.art-body p:last-child { margin-bottom: 0; }
+
+/* Drop cap */
+.drop-cap::first-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.8em;
+  font-weight: 900;
+  float: left;
+  line-height: .8;
+  margin: 4px 6px 0 0;
+  color: var(--ink);
+}
+
+/* Pull quote */
+.pull {
+  border-top: 2px solid var(--rule);
+  border-bottom: 2px solid var(--rule);
+  margin: 14px 0;
+  padding: 10px 4px;
+  text-align: center;
+}
+.pull p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  text-align: center;
+  margin: 0 !important;
+}
+
+/* Illustration box */
+.illus {
+  border: 1px solid var(--paper-shadow);
+  background: rgba(0,0,0,.04);
+  text-align: center;
+  padding: 14px 10px;
+  margin: 12px 0;
+  position: relative;
+}
+.illus-art {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 6px;
+  filter: sepia(1) brightness(.7);
+}
+.illus-caption {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 11px;
+  color: var(--ink-faint);
+  line-height: 1.4;
+}
+
+/* Small illustration inline */
+.illus-sm {
+  float: right;
+  margin: 0 0 10px 14px;
+  width: 90px;
+}
+.illus-sm .illus-art { font-size: 32px; }
+
+/* Infobox */
+.infobox {
+  border: 1px solid var(--paper-shadow);
+  padding: 10px 12px;
+  margin: 12px 0;
+  background: rgba(0,0,0,.02);
+}
+.infobox-title {
+  font-family: 'Playfair Display SC', serif;
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: var(--ink-mid);
+  border-bottom: 1px solid var(--paper-shadow);
+  padding-bottom: 5px;
+  margin-bottom: 8px;
+}
+.infobox-body {
+  font-size: 12px;
+  color: var(--ink-mid);
+  line-height: 1.65;
+}
+
+/* Short item / brief */
+.brief {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--paper-dark);
+}
+.brief:last-child { border-bottom: none; }
+.brief-head {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.brief-text {
+  font-size: 12.5px;
+  color: var(--ink-mid);
+  line-height: 1.6;
+}
+
+/* Classified ads */
+.classifieds {
+  column-count: 3;
+  column-gap: 16px;
+  font-size: 11px;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+.classified-item {
+  break-inside: avoid;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--paper-shadow);
+}
+.classified-item:last-child { border-bottom: none; }
+.classified-title {
+  font-family: 'Playfair Display SC', serif;
+  font-size: 9px;
+  letter-spacing: .1em;
+  color: var(--ink-faint);
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Section separator with ornament */
+.sep {
+  text-align: center;
+  font-size: 16px;
+  color: var(--paper-shadow);
+  margin: 4px 0;
+  letter-spacing: .3em;
+}
+
+/* Weather strip */
+.weather-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  border: 1px solid var(--paper-shadow);
+  margin: 16px 0 0;
+}
+.weather-city {
+  padding: 8px 6px;
+  text-align: center;
+  border-right: 1px solid var(--paper-shadow);
+  font-size: 11px;
+}
+.weather-city:last-child { border-right: none; }
+.weather-city-name {
+  font-family: 'Playfair Display SC', serif;
+  font-size: 8px;
+  letter-spacing: .1em;
+  color: var(--ink-faint);
+  display: block;
+  margin-bottom: 3px;
+}
+.weather-icon { font-size: 18px; display: block; margin-bottom: 2px; }
+.weather-desc { font-size: 10px; color: var(--ink-mid); }
+
+/* Horizontal rule styles */
+.hr-thick { border: none; border-top: 3px solid var(--rule); margin: 0; }
+.hr-double { border: none; border-top: 3px double var(--rule); margin: 0; }
+.hr-thin { border: none; border-top: 1px solid var(--paper-shadow); margin: 0; }
+.hr-ornament {
+  text-align: center; font-size: 14px;
+  color: var(--paper-shadow); margin: 8px 0;
+  position: relative;
+}
+.hr-ornament::before, .hr-ornament::after {
+  content: '';
+  position: absolute;
+  top: 50%; width: calc(50% - 20px);
+  border-top: 1px solid var(--paper-shadow);
+}
+.hr-ornament::before { left: 0; }
+.hr-ornament::after { right: 0; }
+
+/* Red label badge */
+.badge-red {
+  display: inline-block;
+  background: var(--red);
+  color: var(--paper);
+  font-family: 'Playfair Display SC', serif;
+  font-size: 8px;
+  letter-spacing: .15em;
+  padding: 2px 7px;
+  margin-bottom: 6px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .col-grid-3 { grid-template-columns: 1fr; }
+  .col-grid-2 { grid-template-columns: 1fr; }
+  .col-grid-2-eq { grid-template-columns: 1fr; }
+  .col-rule { display: none; }
+  .classifieds { column-count: 1; }
+  .weather-strip { grid-template-columns: repeat(3,1fr); }
+  .content { padding: 0 18px 30px; }
+  .masthead { padding: 20px 18px 0; }
+  .edition-bar, .breaking { padding: 5px 18px; }
+}
+</style>
+</head>
+<body>
+<div class="paper">
+
+  <!-- ── MASTHEAD ── -->
+  <div class="masthead">
+    <div class="masthead-top">
+      <div class="left">
+        <span>Edição Nº 847</span>
+        <span>Distribuído por Asa Veloz Ltda.</span>
+      </div>
+      <div class="right">
+        <span>14º Dia do Mês da Chama</span>
+        <span>Ano 1.203 do Calendário Imperial</span>
+      </div>
+    </div>
+
+    <hr class="masthead-rule">
+
+    <div class="paper-name">O Arauto das Alturas</div>
+    <div class="paper-sub">Gazeta Independente de Tenebryon · Fundada em Voltarem, Karanthos</div>
+    <hr class="masthead-rule">
+    <div class="masthead-tagline">"Se aconteceu no mundo, um de nossos mensageiros estava voando por cima."</div>
+  </div>
+
+  <!-- ── EDITION BAR ── -->
+  <div class="edition-bar">
+    <span>Distribuição Intercontinental via Rota Aarakocra</span>
+    <span>✦ Karanthos · Valdris · Dunvarrak · Sylvara · Sharath · Velantis ✦</span>
+    <span>2 Moedas de Cobre</span>
+  </div>
+
+  <!-- ── BREAKING ── -->
+  <div class="breaking">
+    <span class="breaking-label">Urgente</span>
+    <span class="breaking-text">Três navios de carga desaparecem na Rota do Dente entre Velantis e Karanthos — Conselho das Marés convoca reunião extraordinária</span>
+  </div>
+
+  <!-- ── CONTENT ── -->
+  <div class="content">
+
+    <!-- ═══ FRONT PAGE ═══ -->
+    <div class="col-grid-2" style="border-bottom:3px double var(--rule); padding-top:24px;">
+
+      <!-- MAIN STORY -->
+      <div>
+        <div class="art-kicker">Política Imperial</div>
+        <h1 class="headline">Imperatriz Vaelisse Celebra Cento e Dezoito Anos de Reinado com Festa que Dura Três Dias em Aurimor</h1>
+        <div class="deck">Festa custou o equivalente ao orçamento anual de duas províncias; oposição questiona; imperatriz permanece inalteravelmente jovem e inalteravelmente em silêncio sobre o assunto</div>
+        <div class="byline">Por Edwyn Castelão · Correspondente em Aurimor, Valdris</div>
+
+        <div class="art-body">
+          <p class="drop-cap">A capital imperial de Aurimor paralisou por três dias consecutivos na última semana para celebrar o centésimo décimo oitavo aniversário do reinado da Imperatriz Vaelisse Mourne, em festividades que incluíram procissões de constructos vivos pela Avenida da Coroa, fogos de artifício arcano visíveis a quarenta léguas de distância e um banquete para quinze mil convidados no Bulevar das Luzes.</p>
+          <p>A imperatriz apareceu publicamente no segundo dia, cumprimentando a multidão da varanda central do Palácio Eterno por exatos vinte e dois minutos antes de retornar ao interior. Seu aspecto, como tem sido há décadas, é o de uma mulher em seus vinte e poucos anos.</p>
+          <p>A questão da longevidade de Vaelisse é tema de especulação constante em Valdris e nos reinos vizinhos. A versão oficial do palácio — que a imperatriz foi "abençoada por Aetherion com vida longa em reconhecimento à sua devoção ao império" — é repetida por porta-vozes com a mesma entonação há mais de cinquenta anos.</p>
+
+          <div class="pull">
+            <p>"Cento e dezoito anos de paz, prosperidade e proteção. Que venham cento e dezoito mais."</p>
+          </div>
+
+          <p>O Lorde Cassius Vernath, presidente do Conselho dos Sete Lordes, brindou à saúde da imperatriz com uma taça de vinho que, relatam testemunhas, ele não bebeu. Questionado por esta reportagem sobre o assunto, Vernath afirmou estar "monitorando a ingestão de álcool por recomendação médica."</p>
+          <p>Os custos da festividade não foram divulgados oficialmente. Estimativas independentes compiladas pelo Arauto das Alturas apontam para uma soma equivalente ao orçamento anual combinado das províncias de Miravel e Karrenveld. O Ministério das Finanças de Valdris não respondeu ao pedido de comentário.</p>
+        </div>
+      </div>
+
+      <div class="col-rule"></div>
+
+      <!-- SIDEBAR -->
+      <div>
+        <div class="section-label">Destaques desta Edição</div>
+
+        <div class="brief">
+          <div class="brief-head">Dunvarrak: Minas Paralisam Após "Incidente" no Túnel Sete</div>
+          <div class="brief-text">O Conselho dos Clãs emitiu nota de quatro linhas descrevendo o fechamento temporário da seção mais profunda das Minas Ativas como "procedimento de rotina." Nenhum trabalhador da Irmandade das Profundezas confirmou essa versão.</div>
+        </div>
+
+        <div class="brief">
+          <div class="brief-head">Sylvara Fecha Fronteiras do Norte por "Período de Contemplação"</div>
+          <div class="brief-text">Viajantes reportam que guardas élfico da Thornwall estão recusando entrada a não-elfos desde a última semana de lua nova. Nenhuma explicação foi dada além do que os Guardiões chamam de "necessidade sazonal."</div>
+        </div>
+
+        <div class="brief">
+          <div class="brief-head">Karanthos: Explosão na Torre Trinta e Dois "Não Foi Acidente"</div>
+          <div class="brief-text">A Guilda dos Metais nega envolvimento. A Guilda Arcana nega conhecimento. A Torre Trinta e Dois nega existir, apesar de que metade de Voltarem a viu explodir na terça-feira.</div>
+        </div>
+
+        <div class="brief">
+          <div class="brief-head">Velantis: Liga dos Corsários Nega Envolvimento nos Desaparecimentos Navais</div>
+          <div class="brief-text">A Almirante Tess Morrow, em carta enviada ao Arauto, afirmou que a Liga "não tem interesse em navios de carga sem escolta em rota aberta" e que investigará o assunto "por interesse próprio." Nenhum governo considerou isso tranquilizador.</div>
+        </div>
+
+        <div class="brief">
+          <div class="brief-head">Sharath: Khan Sera Bloodthorn Desafia Conselho com Campanha Não Autorizada</div>
+          <div class="brief-text">A mais jovem dos Grandes Khans teria iniciado uma incursão em território disputado sem aprovação do Conselho. Os outros seis Khans estão "deliberando sobre a resposta adequada" há dez dias.</div>
+        </div>
+
+        <!-- WEATHER -->
+        <div class="infobox" style="margin-top:16px;">
+          <div class="infobox-title">Condições Climáticas · Capitais</div>
+          <div class="weather-strip">
+            <div class="weather-city">
+              <span class="weather-city-name">Aurimor</span>
+              <span class="weather-icon">☀️</span>
+              <span class="weather-desc">Ensolarado</span>
+            </div>
+            <div class="weather-city">
+              <span class="weather-city-name">Kharagdun</span>
+              <span class="weather-icon">🌋</span>
+              <span class="weather-desc">Névoa de Forja</span>
+            </div>
+            <div class="weather-city">
+              <span class="weather-city-name">Elyvandor</span>
+              <span class="weather-icon">🌫️</span>
+              <span class="weather-desc">Névoa Feérica</span>
+            </div>
+            <div class="weather-city">
+              <span class="weather-city-name">Voltarem</span>
+              <span class="weather-icon">⚡</span>
+              <span class="weather-desc">Tempestade Exp.</span>
+            </div>
+            <div class="weather-city">
+              <span class="weather-city-name">Vakharr</span>
+              <span class="weather-icon">🌪️</span>
+              <span class="weather-desc">Tempestade Pó</span>
+            </div>
+            <div class="weather-city">
+              <span class="weather-city-name">Marevoss</span>
+              <span class="weather-icon">🌊</span>
+              <span class="weather-desc">Mar Agitado</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══ SECTION: MUNDO ═══ -->
+    <div class="sep" style="margin:12px 0;">✦ ✦ ✦</div>
+
+    <div class="section-label" style="text-align:center; margin-bottom:8px;">Notícias do Mundo</div>
+    <hr class="hr-thick">
+
+    <!-- 3 COLUNAS: DUNVARRAK / SYLVARA / KARANTHOS -->
+    <div class="col-grid-3">
+
+      <!-- DUNVARRAK -->
+      <div>
+        <div class="art-kicker">Dunvarrak</div>
+        <h2 class="headline">O Que Há no Túnel Sete? Conselho se Recusa a Dizer</h2>
+        <div class="byline">Por Mira Kopp · Correspondente em Kharagdun</div>
+        <div class="art-body">
+          <p>Na manhã de oito dias atrás, vinte e três mineradores da Irmandade das Profundezas foram evacuados de uma seção recém-aberta das Minas Ativas. O Conselho dos Clãs selou o acesso ao Túnel Sete dentro de quatro horas e emitiu uma nota referindo-se ao episódio como "manutenção preventiva".</p>
+          <p>Dois dos mineradores evacuados concordaram em falar com o Arauto sob condição de anonimato. Ambos descrevem "uma câmara que não foi a gente que escavou" e "uma temperatura que caia dez graus antes de você chegar na entrada." Um deles acrescentou: "As paredes tinham marcas. Não eram rúnicas anãs. Não era nada que eu já vi."</p>
+          <p>O Alto-Ferreiro Brannok Ironveil, presidente do Conselho, recusou entrevista. Através de um assessor, enviou a seguinte declaração: "Dunvarrak tem explorado suas profundezas há dois mil anos. Encontros com formações geológicas incomuns são esperados e tratados com protocolo adequado."</p>
+          <p>A Irmandade das Profundezas, em posição incomum, apoiou a declaração oficial. O que é notável para uma organização que historicamente discorda do Conselho em praticamente tudo.</p>
+
+          <div class="illus">
+            <span class="illus-art">⛏️</span>
+            <span class="illus-caption">Entrada do Túnel Sete, hoje lacrada com pedra e selo arcano do Conselho dos Clãs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-rule"></div>
+
+      <!-- SYLVARA -->
+      <div>
+        <div class="art-kicker">Sylvara</div>
+        <h2 class="headline">Fronteira Feérica de Sylvara Registra "Anomalias" pela Terceira Semana Consecutiva</h2>
+        <div class="byline">Por Talos Wen · Correspondente em Elyvandor</div>
+        <div class="art-body">
+          <p>Viajantes que tentaram cruzar a zona de fronteira entre o Plano Material e o Feérico nos arredores de Elyvandor reportam experiências crescentemente perturbadoras: percepção de tempo distorcida, visões de "figuras que observam de dentro da névoa" e, em dois casos documentados, episódios de desaparecimento temporário seguido de reaparecimento sem memória do intervalo.</p>
+          <p>A Arquidruidesa Lirael Dawnweave, líder espiritual e política de Sylvara, convocou uma reunião fechada do Conselho dos Anciões na semana passada. Nenhum comunicado foi emitido.</p>
+
+          <div class="pull">
+            <p>"A fronteira sempre foi porosa. O que está acontecendo agora é diferente."</p>
+          </div>
+
+          <p>Fontes próximas ao Enclave Shadar-Kai de Deepshade, que preferiram não ser identificadas, indicam que os sacerdotes de Morrigax da região têm observado "almas chegando ao ciclo de transição de formas que não correspondem às mortes registradas." O que isso significa em termos práticos permanece obscuro.</p>
+          <p>Sylvara emitiu recomendação formal para que não-elfos evitem a zona de fronteira "até novo aviso." É a primeira recomendação desse tipo em quarenta e seis anos.</p>
+        </div>
+      </div>
+
+      <div class="col-rule"></div>
+
+      <!-- KARANTHOS -->
+      <div>
+        <div class="art-kicker">Karanthos</div>
+        <h2 class="headline">Parlamento das Guildas Aprova, por Voto Mínimo, Investigação Sobre a Torre do Professor Vrell</h2>
+        <div class="byline">Por Pen Saltwick · Correspondente em Voltarem</div>
+        <div class="art-body">
+          <p>Por seis votos a quatro, o Parlamento das Guildas de Karanthos aprovou na última semana a abertura de uma investigação formal sobre "atividades de pesquisa não registradas" conduzidas na Torre do Professor Ozymand Vrell, no distrito superior de Voltarem.</p>
+          <p>A investigação foi solicitada pela Guilda Arcana após uma série de incidentes nos arredores da torre: desaparecimento de três pombos-correio em voo direto próximo ao prédio, relatos de sons "que não seguem padrões acústicos conhecidos" vindos dos andares inferiores, e o caso de um entregador de suprimentos que desceu ao subsolo para fazer uma entrega e subiu três horas depois sem memória dos últimos dois dias.</p>
+          <p>O Professor Vrell, contatado através de um bilhete deslizado por baixo da porta da torre, respondeu com um manuscrito de quarenta e seis páginas sobre por que a investigação era "filosoficamente incoerente." O Parlamento decidiu investigar de qualquer forma.</p>
+
+          <div class="infobox">
+            <div class="infobox-title">Quem é Ozymand Vrell?</div>
+            <div class="infobox-body">Gnômico de aproximadamente 240 anos, considerado o maior mago-cientista vivo. Contribuições à República incluem o sistema de elevadores arcanos de Voltarem e o processo de cristalização de energia termal que aquece o Porto Aéreo no inverno. Não foi visto em público há quatorze meses.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SECTION: ESPECIAL ═══ -->
+    <div class="sep">— ✦ —</div>
+    <hr class="hr-thin">
+
+    <!-- MATÉRIA ESPECIAL: VELANTIS + SHARATH -->
+    <div class="col-grid-2" style="border-bottom:2px solid var(--rule);">
+
+      <div>
+        <div class="badge-red">Reportagem Especial</div>
+        <div class="art-kicker">Velantis</div>
+        <h2 class="headline">Três Navios, Nenhum Sobrevivente, Zero Respostas: O Mistério da Rota do Dente</h2>
+        <div class="deck">Em seis semanas, três embarcações de porte médio desapareceram sem deixar destroços, óleo ou sinal de socorro</div>
+        <div class="byline">Por Asha Mirren · Correspondente em Marevoss, Velantis</div>
+
+        <div class="art-body">
+          <p class="drop-cap">A Rota do Dente, trecho de navegação entre o arquipélago de Velantis e o porto Sul de Karanthos, é uma das rotas comerciais mais movimentadas do mundo material. Navios cruzam esse trecho centenas de vezes por ano sem incidente digno de nota. Nos últimos quarenta e dois dias, três desses navios simplesmente pararam de existir.</p>
+          <p>O <em>Ventre do Mar</em>, carregando componentes alquímicos, saiu de Marevoss no dia vinte e três e nunca chegou ao destino. O <em>Espinha Dupla</em>, com carga têxtil de Velantis, partiu doze dias depois e também desapareceu. O <em>Âncora de Prata</em>, de propriedade de uma família mercante de Saltreach, foi o terceiro.</p>
+          <p>O que torna os desaparecimentos perturbadores não é apenas o número, mas o que não foi encontrado. Em um naufrágio convencional, destroços aparecem. Óleo de motor arcano sobe à superfície. Caixas flutuam. Nada disso aconteceu. Nenhuma das três embarcações deixou qualquer traço no mar.</p>
+          <p>A Soberana Coral, líder do Conselho Submerso de Marundel, fez uma declaração incomum através de um intermediário tritão em Marevoss: "As correntes do fundo do mar nessa região apresentam padrões que nossa ciência não reconhece. Estamos investigando." O Conselho das Marés não comentou a declaração.</p>
+          <p>A Liga dos Corsários, que opera na mesma rota, suspendeu voluntariamente suas atividades no trecho, o que o Arauto considera mais revelador do que qualquer declaração oficial. Quando piratas evitam um trecho de mar por razões que não são climáticas, algo significativo está errado.</p>
+        </div>
+      </div>
+
+      <div class="col-rule"></div>
+
+      <div>
+        <div class="art-kicker">Sharath</div>
+        <h2 class="headline">A Khan que Não Pediu Permissão: Bloodthorn Avança Sem Autorização do Conselho</h2>
+        <div class="byline">Por Drek Vayne · Correspondente em Vakharr, Sharath</div>
+        <div class="art-body">
+          <p>A Khan Sera Bloodthorn, a mais jovem dos sete Grandes Khans de Sharath e a mais impopular entre eles, lançou uma campanha militar em território disputado na fronteira nordeste sem submeter o plano ao Conselho dos Khans para aprovação, violando um protocolo que existe há mais de trezentos anos.</p>
+          <p>Segundo fontes próximas ao Conselho, os outros seis Khans estão "deliberando sobre a resposta adequada" há dez dias, o que na prática significa que estão brigando entre si sobre o que fazer. O Khan Borroc Ironmane, o mais velho e mais influente do grupo, não emitiu opinião pública, o que é em si uma posição.</p>
+
+          <div class="illus">
+            <span class="illus-art">🦅</span>
+            <span class="illus-caption">Estandarte do Clã Bloodthorn, avistado em posição avançada por nosso mensageiro Aarakocra</span>
+          </div>
+
+          <p>A campanha de Bloodthorn, por enquanto, está sendo bem-sucedida militarmente. Isso torna a situação politicamente ainda mais complicada: punir uma vitória em Sharath é contrário à doutrina marcial de Bellara, mas deixar a violação de protocolo sem resposta enfraquece a autoridade do Conselho.</p>
+          <p>Soldados veteranos ouvidos pelo Arauto em Vakharr são, em sua maioria, favoráveis à Khan. "Ela faz o que os outros falam e não fazem," disse um deles, que pediu anonimato por razões óbvias.</p>
+
+          <div class="infobox">
+            <div class="infobox-title">Presença Misteriosa em Vakharr</div>
+            <div class="infobox-body">Nosso correspondente nota presença crescente de grupos sem insígnia identificável nos acampamentos externos de Vakharr nas últimas semanas. Quando questionados, seus membros afirmam ser "trabalhadores livres em trânsito." Os soldados locais não os questionam.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="art-kicker">Velantis — Breve</div>
+          <h3 class="headline">Saltreach Emite Nova Leva de Cartas de Corso; Destinos Não Especificados</h3>
+          <div class="art-body">
+            <p>O Conselho Local de Saltreach emitiu doze novas Cartas de Corso esta semana sem especificar quais rotas ou bandeiras são alvos autorizados. A formulação incomum permite, tecnicamente, que os portadores ataquem qualquer navio. O Conselho das Marés disse que "analisará a legalidade da emissão."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ VARIEDADES ═══ -->
+    <div class="sep">— ✦ —</div>
+    <div class="section-label" style="text-align:center; margin:4px 0 8px;">Variedades & Cultura</div>
+    <hr class="hr-thick">
+
+    <div class="col-grid-2-eq" style="border-bottom:1px solid var(--paper-shadow);">
+
+      <div>
+        <div class="art-kicker">Cultura · Karanthos</div>
+        <h3 class="headline">A Nova Moda dos "Cristais de Memória" Preocupa Especialistas Arcanos</h3>
+        <div class="byline">Por Winn Pressit · Colunista de Cultura</div>
+        <div class="art-body">
+          <p>Vendidos por camelôs no Mercado das Alturas de Voltarem como "recordações mágicas" que "capturam momentos em luz e cor," os Cristais de Memória se tornaram o artigo mais vendido da temporada entre turistas e residentes jovens de Karanthos. O problema, segundo três pesquisadores arcanos que preferiram não ser identificados, é que ninguém sabe exatamente o que os cristais capturam junto com as memórias.</p>
+          <p>"Memória não é luz," disse um deles ao Arauto. "Se algo está sendo armazenado, há uma origem. E se há uma origem, há alguém do outro lado." A Guilda Arcana diz que investigará. Os cristais continuam sendo vendidos.</p>
+        </div>
+      </div>
+
+      <div class="col-rule"></div>
+
+      <div>
+        <div class="art-kicker">Religião & Filosofia</div>
+        <h3 class="headline">Sacerdotes de Morrigax em Cinco Reinos Relatam "Anomalias no Ciclo de Transição"</h3>
+        <div class="byline">Por Elen Voss · Editora de Assuntos Espirituais</div>
+        <div class="art-body">
+          <p>Em correspondência exclusiva com o Arauto, clérigos de Morrigax em Valdris, Sylvara, Dunvarrak, Velantis e Karanthos descrevem independentemente o mesmo fenômeno: almas chegando ao ciclo de transição "esgotadas de forma que não corresponde à morte natural ou violenta." A formulação foi usada por quatro dos cinco clérigos sem contato prévio entre si.</p>
+          <p>O Padre Corvus, sacerdote de Morrigax em Aurimor, declarou ao Arauto: "Não tenho linguagem para descrever com precisão o que estou vendo. Sei que não é normal. Sei que está piorando." A Igreja de Aetherion de Valdris classificou a declaração como "especulação sem base doutrinária."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FULL WIDTH: CARTA DO LEITOR ═══ -->
+    <div class="col-full" style="border-bottom:1px solid var(--paper-shadow);">
+      <div class="art-kicker">Cartas dos Leitores</div>
+      <h3 class="headline">Seleção desta Edição</h3>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; margin-top:12px;">
+        <div>
+          <div class="art-body">
+            <p><em>"Moro em Veldmoor há cinquenta anos e nunca vi a colheita tão fraca com o mesmo trabalho e os mesmos rituais. O Druida Orin diz que a terra está cansada. Eu digo que algo está roubando o cansaço dela."</em></p>
+            <p style="margin-top:6px; font-family:'Playfair Display SC',serif; font-size:9px; letter-spacing:.1em; color:var(--ink-faint);">— Agricultora, Veldmoor, Valdris</p>
+          </div>
+        </div>
+        <div>
+          <div class="art-body">
+            <p><em>"Sou mensageiro Aarakocra na Rota do Dente há doze anos. Nunca evitei uma rota por medo. Evitei essa. Há algo na água que não consigo nomear mas que meus instintos reconhecem. Recomendo que outros façam o mesmo."</em></p>
+            <p style="margin-top:6px; font-family:'Playfair Display SC',serif; font-size:9px; letter-spacing:.1em; color:var(--ink-faint);">— Mensageiro Aarakocra, Serviço Asa Veloz, Velantis</p>
+          </div>
+        </div>
+        <div>
+          <div class="art-body">
+            <p><em>"Comprei um Cristal de Memória no mercado de Voltarem. Bonito demais. Mas meu filho de oito anos, que nunca tocou nele, começa a descrever memórias que não são dele. Devolvi o cristal. As memórias continuaram."</em></p>
+            <p style="margin-top:6px; font-family:'Playfair Display SC',serif; font-size:9px; letter-spacing:.1em; color:var(--ink-faint);">— Nome retido a pedido, Karanthos</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ANÚNCIOS CLASSIFICADOS ═══ -->
+    <div class="col-full" style="border-bottom:1px solid var(--paper-shadow);">
+      <div class="section-label">Anúncios Classificados</div>
+      <hr class="hr-thin" style="margin-bottom:12px;">
+
+      <div class="classifieds">
+        <div class="classified-item">
+          <span class="classified-title">Serviços — Investigação</span>
+          Grupo de aventureiros experientes disponível para trabalhos discretos em qualquer dos seis reinos. Especialidade em recuperação de itens, escolta e investigação de "situações incomuns." Contato via A Âncora Podre, Corrente, Velantis.
+        </div>
+        <div class="classified-item">
+          <span class="classified-title">Procura-se</span>
+          Informações sobre o navio Dente de Coral, naufragado próximo à costa de Corrente, Velantis. Paga-se bem por qualquer detalhe sobre carga ou tripulação. Identidade do solicitante mantida em sigilo. Enviar resposta ao Arauto, caixa 31.
+        </div>
+        <div class="classified-item">
+          <span class="classified-title">Vende-se</span>
+          Mapa detalhado das rotas de vento sobre Karanthos, atualizado este ano. Inclui correntes de altitude média e pontos cegos dos dirigíveis de patrulha. Perfeito para navegadores Aarakocra independentes. Consulte preço. Porto Aéreo, Torre Sul.
+        </div>
+        <div class="classified-item">
+          <span class="classified-title">Aluguel — Dunvarrak</span>
+          Câmara comercial no Mercado das Profundezas, Kharagdun. Excelente localização, acesso direto da superfície, vizinhança de outros representantes externos. Proprietário: Clã Duskmantle. Contato com Lorde Durven.
+        </div>
+        <div class="classified-item">
+          <span class="classified-title">Aviso Público — Sylvara</span>
+          A Arquidruidesa recomenda que visitantes não-elfos se abstenham de colher flores, pedras ou qualquer material orgânico nas zonas de fronteira feérica. "O que você carrega pode não ser apenas o que você pensa que é."
+        </div>
+        <div class="classified-item">
+          <span class="classified-title">Serviços — Tradução</span>
+          Finn, tradutor bilíngue (superfície e língua tritônica), disponível em Marevoss para consultas comerciais e diplomáticas. Especialidade em situações onde a comunicação convencional falhou. Encontre-me no nível intermediário da Cidade das Marés.
+        </div>
+        <div class="classified-item">
+          <span class="classified-title">Procura-se — Urgente</span>
+          Buscamos qualquer informação sobre o paradeiro de Mira, humana, aprox. 23 anos, cabelos escuros, última vista nas proximidades da Torre do Professor em Voltarem há dezesseis meses. Família oferece recompensa substancial. Sem perguntas.
+        </div>
+        <div class="classified-item">
+          <span class="classified-title">Aviso — Sharath</span>
+          Comerciantes planejando visitar Vakharr nos próximos trinta dias: recomendamos aguardar resolução da situação política atual antes de partir. Alguns acampamentos externos estão sob controle de grupos não identificados. Guilda de Mercadores de Velantis.
+        </div>
+        <div class="classified-item">
+          <span class="classified-title">Oferece-se</span>
+          Peixe defumado de Corrente, Velantis. O melhor da costa, garantido por cinquenta anos de tradição familiar. Encomendas aceitas via mensageiro Aarakocra. Pergunte por Mara Tidecroft no píer principal. Envio para qualquer reino, prazo de oito dias.
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ RODAPÉ ═══ -->
+    <div style="margin-top:20px; text-align:center;">
+      <hr class="hr-double">
+      <div style="padding:14px; font-family:'Playfair Display SC',serif; font-size:9px; letter-spacing:.18em; color:var(--ink-faint); line-height:2;">
+        O Arauto das Alturas é publicado a cada quatorze dias pela Editora Voltarem Independente, Karanthos.<br>
+        Distribuído por Asa Veloz Ltda. via rede Aarakocra intercontinental · Entrega garantida em até 3 dias para capitais, 6 dias para regiões remotas.<br>
+        As opiniões expressas em cartas de leitores são de responsabilidade exclusiva dos remetentes.<br>
+        O Arauto não se responsabiliza por ações tomadas com base em anúncios classificados.<br>
+        <strong>Próxima edição:</strong> 28º Dia do Mês da Chama · "Especial: O Que Realmente Acontece nas Minas de Dunvarrak?"
+      </div>
+      <hr class="hr-double">
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /paper -->
+
+</body>
+</html>
